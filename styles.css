@@ -1,0 +1,160 @@
+/* ============================================ */
+/* BASIC PAGE SETUP                             */
+/* ============================================ */
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #d0adffa9;
+  font-family: Arial, sans-serif;
+  user-select: none;
+}
+
+/* ============================================ */
+/* GAME CONTAINER                               */
+/* ============================================ */
+#gameContainer {
+  position: relative;
+  width: 800px;
+  height: 700px;
+  background: url("https://www.transparenttextures.com/patterns/cubes.png"),
+    linear-gradient(to bottom, #e94747 0%, #ffec3f 100%);
+  border: 3px solid #333;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================ */
+/* SCORE                                        */
+/* ============================================ */
+#score {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #74ccff;
+  text-shadow: 0 2px 0 rgb(95, 223, 255);
+  z-index: 5;
+}
+
+/* ============================================ */
+/* BIRD                                         */
+/* ============================================ */
+#bird {
+  position: absolute;
+  width: 40px;
+  height: 30px;
+  background-color: #e43939;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  border: 2px solid #ffee53;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 4;
+}
+
+#bird::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgb(0, 0, 0);
+  border-radius: 50%;
+  top: 10px;
+  right: 10px;
+}
+
+/* ============================================ */
+/* PIPES                                        */
+/* ============================================ */
+.pipe {
+  position: absolute;
+  width: 60px;
+  background: linear-gradient(to right, #83ec53, #85db54);
+  border: 3px solid rgba(0,0,0,0.35);
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.pipe::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  height: 18px;
+  background: linear-gradient(to right, #ff75a3, #ff5e81);
+  border: 3px solid rgb(189, 56, 96);
+  box-sizing: border-box;
+}
+
+.pipe.top {
+  top: 0;
+  border-bottom: none;
+}
+
+.pipe.top::after {
+  bottom: -18px;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+}
+
+.pipe.bottom {
+  bottom: 0;
+  border-top: none;
+}
+
+.pipe.bottom::after {
+  top: -18px;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+
+/* ============================================ */
+/* OVERLAYS (START + GAME OVER)                 */
+/* ============================================ */
+#startScreen,
+#gameOver {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: rgb(255, 126, 126);
+  color: rgb(255, 170, 170);
+  padding: 24px;
+  z-index: 10;
+}
+
+#gameOver {
+  display: none;
+}
+
+#startScreen h1 {
+  margin: 0 0 10px;
+  font-size: 44px;
+}
+
+#gameOver h2 {
+  margin: 0 0 10px;
+  font-size: 38px;
+}
+
+button {
+  margin-top: 14px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  background: #ffa365;
+  color: #ff8f26;
+}
+
+button:hover {
+  filter: brightness(0.95);
+}

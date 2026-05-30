@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>flappy bird clone: remastered</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div id="gameContainer" aria-label="Flappy Bird game">
+    <div id="score">0</div>
+
+    <div id="bird" aria-label="bird"></div>
+
+    <div id="startScreen">
+      <h1>Flappy Bird</h1>
+      <p> u r gonna play as Rubie, a girl who turned into a bird and got stuck in a unknown place</p>
+      <p>Press <b>Space</b> (or click/tap) to flap</p>
+      <p>Fly through the pipes 2 score!</p>
+      <button id="startBtn" type="button">Start Game</button>
+    </div>
+
+    <div id="gameOver" aria-live="polite">
+      <h2>Game Over!</h2>
+      <p>ur score: <span id="finalScore">0</span></p>
+      <p> ur highest score: <span id="highScoreDisplay">0</span></p>
+      <button id="restartBtn" type="button">Play Again</button>
+    </div>
+  </div>
+</body>
+</html>
